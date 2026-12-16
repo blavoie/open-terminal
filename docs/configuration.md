@@ -377,3 +377,23 @@ that want a rendered preview can add `preview=true`; when LibreOffice is
 available the server can return DOCX and PPTX previews as PDF. When rendered
 preview support is not available, the same endpoint falls back to returning the
 original file bytes.
+
+## Open WebUI tunnel
+
+Open WebUI connects to the machine over a tunnel, so programs here reach it as
+the machine's user: the `owui` command, and file, knowledge and tool calls, all
+ride that same connection. Deployment hardening sometimes needs the opposite: a
+machine that receives files and runs commands, but cannot call back into Open
+WebUI — for example a sandbox where untrusted code runs, where the traffic
+would bypass egress firewalls and network policies by riding the existing
+connection.
+
+Set `OPEN_TERMINAL_DISABLE_TUNNEL=true` (or `disable_tunnel = true` in the TOML
+config) to turn the whole channel off:
+
+- the `/tunnel` endpoint is not mounted, so Open WebUI connects the way it does
+  with an older machine and everything else keeps working;
+- no `OPEN_WEBUI_URL` or `OPEN_WEBUI_TOKEN` reaches any shell or agent
+  environment;
+- the `owui` skill is not linked into user homes.
+

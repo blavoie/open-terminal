@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+### Added
+
+- `OPEN_TERMINAL_DISABLE_TUNNEL=true` (or `disable_tunnel` in the TOML config) turns off the Open WebUI tunnel: no `/tunnel` endpoint, no `OPEN_WEBUI_URL` or `OPEN_WEBUI_TOKEN` in shell and agent environments, and no `owui` skill. For deployments where programs on the machine must not reach Open WebUI, such as sandboxes whose egress rules the tunnel would bypass.
+
 ## [0.19.3] - 2026-12-15
 
 ### Added

@@ -209,6 +209,15 @@ MULTI_USER = os.environ.get(
     str(config.get("multi_user", False)),
 ).lower() not in ("false", "0", "no", "")
 
+# Open WebUI opens a tunnel to this machine so programs here reach it as the machine's user
+# (`owui`). Deployments that must not call back into Open WebUI can turn the whole channel
+# off: no /tunnel endpoint, no OPEN_WEBUI_* environment, no `owui` skill. Open WebUI treats
+# a machine without the tunnel as an older version.
+DISABLE_TUNNEL = os.environ.get(
+    "OPEN_TERMINAL_DISABLE_TUNNEL",
+    str(config.get("disable_tunnel", False)),
+).lower() in ("true", "1", "yes")
+
 USER_PREFIX = os.environ.get(
     "OPEN_TERMINAL_USER_PREFIX",
     config.get("user_prefix", ""),

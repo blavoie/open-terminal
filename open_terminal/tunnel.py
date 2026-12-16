@@ -20,7 +20,7 @@ import h11
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
 from open_terminal.dependencies import matches_api_key
-from open_terminal.env import API_KEY
+from open_terminal.env import API_KEY, DISABLE_TUNNEL
 
 router = APIRouter()
 
@@ -63,6 +63,8 @@ def environ(owner, headers, tunnel_id=None):
     Any of the owner's tunnels answers as them, so the newest one does, unless the caller names one. An agent
     does: its turn's tools live in the Open WebUI process that opened that tunnel.
     """
+    if DISABLE_TUNNEL:
+        return {}
     if tunnel_id:
         tunnel = tunnels.get(tunnel_id)
     else:
@@ -81,6 +83,8 @@ def environ(owner, headers, tunnel_id=None):
 
 def install_skill(home, username=None):
     """Link the `owui` skill into the user's skill folders, leaving any `owui` skill of their own."""
+    if DISABLE_TUNNEL:
+        return
     account = None
     if username and hasattr(os, "getuid") and os.getuid() == 0:
         import pwd
